@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#75d9ff">
+  <meta name="description" content="Morio Pixel Quest — retro ruhdagi zamonaviy 2D platformer o'yin.">
+  <title>Morio: Pixel Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Morio bosh sahifa"><span class="brand-mark">M</span><span>MORIO<span class="brand-dot">.</span></span></a>
+      <div class="topbar-right"><span class="status-pill"><i></i> PIXEL WORLD</span><button class="icon-button" id="soundToggle" aria-label="Ovoz" title="Ovoz">♫</button></div>
+    </header>
+
+    <section class="game-wrap" aria-label="Morio o'yin maydoni">
+      <canvas id="game" width="960" height="540" aria-label="Morio platformer o'yini"></canvas>
+
+      <section class="screen active" id="mainMenu">
+        <div class="menu-sky">
+          <div class="menu-cloud cloud-a"></div><div class="menu-cloud cloud-b"></div>
+          <div class="menu-hill hill-a"></div><div class="menu-hill hill-b"></div>
+        </div>
+        <div class="menu-content">
+          <div class="eyebrow"><span>✦</span> A LITTLE PIXEL ADVENTURE <span>✦</span></div>
+          <div class="game-logo"><span class="logo-shadow">MORIO</span><span class="logo-front">MORIO</span></div>
+          <p class="game-subtitle">PIXEL QUEST</p>
+          <p class="menu-copy">Sarguzasht boshlanmoqda. Oltinlarni yig',<br>to'siqlardan o't va yangi olamlarni kashf et!</p>
+          <div class="menu-actions">
+            <button class="primary-button" id="playButton"><span>▶</span> O'YINNI BOSHLASH</button>
+            <button class="secondary-button" id="levelsButton">LEVEL TANLASH</button>
+            <button class="text-button" id="howButton">QANDAY O'YNALADI?</button>
+          </div>
+          <div class="menu-character" aria-hidden="true"><span class="char-cap"></span><span class="char-face">●</span></div>
+        </div>
+        <div class="menu-footer"><span>© MORIO PIXEL QUEST</span><span>WASD / ARROWS TO MOVE</span></div>
+      </section>
+
+      <section class="screen modal-screen" id="levelsScreen">
+        <div class="modal-card">
+          <button class="close-button" data-close="levelsScreen" aria-label="Yopish">×</button>
+          <p class="eyebrow">SARGUZASHTINGNI TANLA</p><h2>LEVEL SELECT</h2>
+          <div class="level-grid">
+            <button class="level-card selected" data-level="0"><b>01</b><span>GREEN MEADOW</span><small>Oson · 3 hayot</small></button>
+            <button class="level-card" data-level="1"><b>02</b><span>BRICK VALLEY</span><small>O'rta · 3 hayot</small></button>
+            <button class="level-card" data-level="2"><b>03</b><span>SKY HIGH</span><small>Qiyin · 3 hayot</small></button>
+          </div>
+          <button class="primary-button wide" id="startSelected">▶ TANLANGAN LEVELNI BOSHLASH</button>
+        </div>
+      </section>
+
+      <section class="screen modal-screen" id="howScreen">
+        <div class="modal-card how-card">
+          <button class="close-button" data-close="howScreen" aria-label="Yopish">×</button>
+          <p class="eyebrow">BOSHQARUVNI O'RGAN</p><h2>HOW TO PLAY</h2>
+          <div class="control-list">
+            <div><kbd>←</kbd><kbd>→</kbd><span>Chapga / o'ngga yurish</span></div>
+            <div><kbd>A</kbd><kbd>D</kbd><span>Chapga / o'ngga yurish</span></div>
+            <div><kbd>SPACE</kbd><kbd>↑</kbd><span>Sakrash</span></div>
+            <div><kbd>F</kbd><span>Olov to'pini otish</span></div>
+            <div><kbd>ESC</kbd><span>Pauza / davom ettirish</span></div>
+            <div><kbd>R</kbd><span>Levelni qayta boshlash</span></div>
+          </div>
+          <p class="tip">Maslahat: dushmanlarning ustiga sakrab ularni yeng. Yaltiroq bloklarni boshing bilan urib ko'r!</p>
+          <button class="primary-button wide" data-close="howScreen">TUSHUNDIM!</button>
+        </div>
+      </section>
+
+      <section class="screen state-screen" id="pauseScreen">
+        <div class="state-card"><p class="eyebrow">BIR OZ DAM OLAMIZ</p><h2>PAUSED</h2><button class="primary-button wide" id="resumeButton">▶ DAVOM ETISH</button><button class="secondary-button wide" id="pauseRestart">QAYTA BOSHLASH</button><button class="text-button" id="pauseMenu">BOSH MENYU</button></div>
+      </section>
+      <section class="screen state-screen" id="gameOverScreen">
+        <div class="state-card"><div class="state-emoji">💥</div><p class="eyebrow">BU SAFAR OMAD KULMADI</p><h2>GAME OVER</h2><p class="result-line" id="finalScore">SCORE: 0</p><button class="primary-button wide" id="retryButton">↻ QAYTA URINISH</button><button class="text-button" id="gameOverMenu">BOSH MENYU</button></div>
+      </section>
+      <section class="screen state-screen" id="completeScreen">
+        <div class="state-card"><div class="state-emoji">🏆</div><p class="eyebrow">AJOYIB NATIJA!</p><h2>LEVEL CLEAR</h2><p class="result-line" id="completeScore">SCORE: 0</p><button class="primary-button wide" id="nextButton">KEYINGI LEVEL →</button><button class="text-button" id="completeMenu">BOSH MENYU</button></div>
+      </section>
+      <div class="game-hud" id="hud">
+        <div class="hud-brand"><span class="hud-mark">M</span><span>MORIO</span></div>
+        <div class="hud-stats"><div class="hud-item"><small>SCORE</small><b id="scoreValue">000000</b></div><div class="hud-item coin-stat"><small>COINS</small><b>◉ <span id="coinValue">00</span></b></div><div class="hud-item"><small>LIVES</small><b id="livesValue">♥ ♥ ♥</b></div><div class="hud-item level-stat"><small>WORLD</small><b id="worldValue">1-1</b></div><div class="hud-item timer-stat"><small>TIME</small><b id="timerValue">300</b></div></div>
+        <button class="hud-pause" id="pauseButton" aria-label="Pauza">Ⅱ</button>
+      </div>
+      <div class="mobile-hint" id="mobileHint"><span>←</span><span>→</span><span>JUMP</span></div>
+    </section>
+    <footer class="site-footer"><span>MADE FOR ADVENTURE</span><span>VERSION 1.0.0</span><span>✦ COLLECT • JUMP • EXPLORE ✦</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
